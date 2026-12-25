@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIBIL Score Simulator</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js";
+    mount({
+      entrypoint: "app.py",
+      requirements: ["altair", "pandas", "pillow"],
+      files: {
+        "app.py": { url: "./app.py" },
+        "engine.py": { url: "./engine.py" },
+        "mascot.py": { url: "./mascot.py" },
+        ".streamlit/config.toml": { url: "./.streamlit/config.toml" }
+        "assets/shoebill.png": { url: "./assets/shoebill.png" }
+      }
+    }, document.getElementById("root"));
+  </script>
+</body>
+</html>
